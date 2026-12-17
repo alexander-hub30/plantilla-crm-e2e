@@ -18,6 +18,7 @@ Es la plantilla de la clase *"Crea tu propio CRM"* de **Modelo E2E**.
 
 - Usas **tus propias cuentas** y pagas **tus propios cobros**. Nada de tu CRM pasa por servidores de otra persona.
 - **No hay soporte personal.** Tu soporte es Claude: este repositorio trae instrucciones (`CLAUDE.md`) para que Claude te guíe, revise y arregle.
+- **Es solo para alumnos de Modelo E2E.** Puedes usarlo y cambiarlo para tu propio negocio. No se puede vender, revender ni ofrecer como servicio a otros. Detalle en [`LICENSE`](LICENSE).
 
 ## Lo que necesitas
 
