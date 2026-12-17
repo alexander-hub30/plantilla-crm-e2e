@@ -36,6 +36,7 @@ Explica en simple, en español, un paso a la vez, y di qué vas a hacer antes de
 | `pruebas/` | Prueba local del motor (para quien mantiene la plantilla) |
 | `docs/ESTADO.md` | Lo instalado en este negocio |
 | `docs/PREGUNTAS_FRECUENTES.md` | Problemas conocidos y su arreglo |
+| `docs/GUIA_DE_LA_CLASE.html` | La guía visual de la clase: piezas, costos, agenda y los prompts del alumno |
 
 ## Comandos
 

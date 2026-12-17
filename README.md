@@ -12,6 +12,8 @@ Un agente de IA responde con el precio y el stock reales de tu tienda y arma el 
 
 Es la plantilla de la clase *"Crea tu propio CRM"* de **Modelo E2E**.
 
+**Guía visual de la clase:** [`docs/GUIA_DE_LA_CLASE.html`](docs/GUIA_DE_LA_CLASE.html). Descárgala y ábrela en tu navegador: cómo funciona, cuánto cuesta, las dos clases y los prompts para copiar.
+
 ---
 
 ## Antes de empezar: esto es tuyo
@@ -63,7 +65,7 @@ En Windows: `npm run instalar` y `npm run probar`.
 | `supabase/` | La base de datos (13 tablas) y el motor (8 funciones) |
 | `pantallas/` | Bandeja, contactos, flujos, plantillas, conocimiento, salud y ajustes |
 | `scripts/` | Lo que hacen `./instalar`, `./probar`, `./salud` y `./actualizar` |
-| `docs/` | Cuentas, preguntas frecuentes y el estado de tu instalación |
+| `docs/` | Guía visual de la clase, cuentas, preguntas frecuentes y el estado de tu instalación |
 
 ## Mejoras
 
