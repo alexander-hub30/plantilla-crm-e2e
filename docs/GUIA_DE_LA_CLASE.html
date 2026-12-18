@@ -212,6 +212,11 @@ dialog.zoom::backdrop{background:rgba(0,0,0,.8)}
 dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 .clases .c:first-child{grid-column:1/-1}
 @media(max-width:900px){.llave,.fotos.dos-f{grid-template-columns:1fr}}
+.ir{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ir a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:rgba(var(--w),.06);text-decoration:none;font-size:14px;color:var(--ink)}
+.ir a:hover{background:rgba(var(--w),.12)}
+.ir a.pri{background:linear-gradient(135deg,var(--pu2),#7A2BFF);border-color:transparent;color:#fff}
+.previa a{color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -346,8 +351,8 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 <h3>Tarea antes de la clase 1 (unos 15 minutos)</h3>
 <ol>
 <li>Elegir <b>un solo correo</b> para todas las cuentas del CRM.</li>
-<li>Crear tu cuenta de GitHub con ese correo y mandárnoslo: con él te invitamos a la plantilla.</li>
-<li>Contratar Claude Pro e instalar la app de Claude en tu computador. Claude Code viene adentro.</li>
+<li>Crear tu cuenta de GitHub con ese correo (<a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>) y mandárnoslo: con él te invitamos a la plantilla.</li>
+<li>Contratar Claude Pro e instalar la app de Claude en tu computador (<a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>). Claude Code viene adentro.</li>
 <li>Tener WhatsApp Business en el celular con el número que vas a conectar, y ser dueño o administrador de tu tienda de Shopify.</li>
 <li>Tener a mano una tarjeta: OpenRouter pide US$10 de saldo.</li>
 </ol>
@@ -367,6 +372,7 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 <article class="c llave">
 <div>
 <header><span class="nn">1</span><h3>Supabase</h3><em>memoria y motor · 8 min</em></header>
+<p class="ir"><a class="pri" href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">Crear cuenta en Supabase ↗</a><a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener">Mis proyectos ↗</a></p>
 <ol>
 <li>Entra a supabase.com, aprieta <b>Start your project</b> y crea la cuenta con tu correo de siempre.</li>
 <li>Aprieta <b>New project</b>.</li>
@@ -387,6 +393,7 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 <article class="c llave">
 <div>
 <header><span class="nn">2</span><h3>Vercel</h3><em>pantallas · 3 min</em></header>
+<p class="ir"><a class="pri" href="https://vercel.com/signup" target="_blank" rel="noopener">Crear cuenta en Vercel ↗</a><a href="https://vercel.com/account/settings/tokens" target="_blank" rel="noopener">Tokens ↗</a></p>
 <ol>
 <li>Entra a vercel.com y aprieta <b>Sign Up</b>. Elige el plan <b>Hobby</b> y entra con tu correo de siempre.</li>
 <li>Cuando Claude te pida conectar Vercel, se abre el navegador: aprieta <b>Confirm</b>.</li>
@@ -403,6 +410,7 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 <article class="c llave">
 <div>
 <header><span class="nn">3</span><h3>OpenRouter</h3><em>la IA · 5 min</em></header>
+<p class="ir"><a class="pri" href="https://openrouter.ai/sign-up" target="_blank" rel="noopener">Crear cuenta en OpenRouter ↗</a><a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Cargar saldo ↗</a><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Crear la llave ↗</a></p>
 <ol>
 <li>Entra a openrouter.ai y aprieta <b>Sign up</b> con tu correo de siempre.</li>
 <li>Menú de tu cuenta → <b>Credits</b> → <b>Add credits</b>: carga US$10.</li>
@@ -420,6 +428,7 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 <article class="c llave">
 <div>
 <header><span class="nn">4</span><h3>YCloud</h3><em>WhatsApp · 12 min</em></header>
+<p class="ir"><a class="pri" href="https://www.ycloud.com/console/" target="_blank" rel="noopener">Crear cuenta en YCloud ↗</a><a href="https://www.ycloud.com/console/#/app/dashboard/account?acc.tab=app" target="_blank" rel="noopener">Conectar mi número ↗</a><a href="https://www.ycloud.com/console/#/app/developers/apikey" target="_blank" rel="noopener">Mi llave ↗</a></p>
 <ol>
 <li>Entra a ycloud.com y aprieta <b>Regístrate gratis</b> con tu correo de siempre.</li>
 <li>Conecta tu número: <b>Channels</b> → <b>WhatsApp accounts</b> → <b>Create Channel</b>, y elige conectar tu <b>WhatsApp Business App (coexistencia)</b>. Escaneas un código desde WhatsApp Business en el celular y sigues usando la app como siempre.</li>
@@ -439,6 +448,7 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 <article class="c llave">
 <div>
 <header><span class="nn">5</span><h3>Shopify</h3><em>pedidos y carritos · 12 min</em></header>
+<p class="ir"><a class="pri" href="https://dev.shopify.com/dashboard" target="_blank" rel="noopener">Abrir el Dev Dashboard de Shopify ↗</a></p>
 <ol>
 <li>Entra a dev.shopify.com con la cuenta dueña de tu tienda → <b>Apps</b> → <b>Crear app</b>. Nombre: CRM.</li>
 <li>En la versión de la app, en <b>Alcances</b>, escribe: <code>read_products,read_inventory,read_orders,read_customers</code></li>
