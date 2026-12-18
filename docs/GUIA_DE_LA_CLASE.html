@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRM E2E · Guía del alumno</title>
-<meta name="claude:search" content="Guía oscura para alumnos de un curso de e-commerce: cómo funciona un CRM con IA, con un organigrama por capas y un recorrido animado de un mensaje, las seis piezas con su costo, los cuatro pasos para copiar la plantilla, lo que cuesta, la agenda de dos clases, los prompts para copiar y las preguntas frecuentes. Parecida a un manual de instalación o a una guía de bienvenida.">
+<meta name="claude:search" content="Guía oscura para alumnos de un curso de e-commerce: cómo funciona un CRM con IA, con un organigrama por capas y un recorrido animado de un mensaje, las seis piezas con su costo, los cuatro pasos para copiar la plantilla, lo que cuesta, la agenda de tres clases, el paso a paso para sacar cada llave con pantallazos, los prompts para copiar y las preguntas frecuentes. Parecida a un manual de instalación o a una guía de bienvenida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -188,6 +188,30 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .nota ul b{color:var(--ink);font-weight:600}
 .demo{margin-top:14px;font-size:14px;color:var(--mut)}
 .demo code{color:var(--ink2)}
+/* llaves */
+.regla{border-color:color-mix(in srgb,var(--warn) 55%,transparent);margin-bottom:14px}
+.regla h3{margin-bottom:8px}.regla p{font-size:15px;color:var(--ink2)}.regla p b{color:var(--warn);font-weight:600}.regla p:last-child{margin:0}
+.llaves{display:grid;gap:14px}
+.llave{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.llave.sin{grid-template-columns:1fr}
+.llave header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.llave header em{font-style:normal;font-size:13px;color:var(--mut)}
+.nn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:linear-gradient(135deg,var(--pu2),#7A2BFF);color:#fff;flex:none}
+.llave.fin .nn{background:var(--gr);color:#0A0A0B}
+.llave ol{margin:0;padding-left:20px;display:grid;gap:7px;color:var(--ink2);font-size:15px}
+.llave ol b,.pega b{color:var(--ink);font-weight:600}
+.pega{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.fotos{display:grid;gap:12px}
+.fotos.dos-f{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.fotos figure{margin:0}
+.fotos img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--edge);cursor:zoom-in;background:#111}
+.fotos figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.fotos figcaption b{color:var(--ink2);font-weight:600}
+dialog.zoom{max-width:min(96vw,1500px);width:auto;padding:0;border:1px solid var(--edge);border-radius:16px;background:#000}
+dialog.zoom::backdrop{background:rgba(0,0,0,.8)}
+dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
+.clases .c:first-child{grid-column:1/-1}
+@media(max-width:900px){.llave,.fotos.dos-f{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -200,7 +224,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <a href="#piezas"><i></i>Las seis piezas</a>
 <a href="#tu-copia"><i></i>Tu copia</a>
 <a href="#necesitas"><i></i>Lo que necesitas</a>
-<a href="#clases"><i></i>Las dos clases</a>
+<a href="#llaves"><i></i>Tus llaves</a>
+<a href="#clases"><i></i>Las tres clases</a>
 <a href="#prompts"><i></i>Los prompts</a>
 <a href="#dudas"><i></i>Si algo falla</a>
 <div class="foot">Modelo E2E · diciembre de 2026</div>
@@ -210,13 +235,13 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <main>
 <section id="como-funciona" style="padding-top:12px">
 <span class="tag">Modelo E2E · De e-commerce a empresa</span>
-<h1>Tu propio CRM con IA, en dos clases</h1>
+<h1>Tu propio CRM con IA, en tres clases</h1>
 <p class="sub">Un agente que responde y vende por WhatsApp, correo, chat web y Mercado Libre, y flujos que hacen la recompra solos con los pedidos de Shopify. No lo construyes desde cero: copias la plantilla y Claude la instala contigo.</p>
 
 <div class="kpis">
 <div class="c"><b>6</b><span>piezas, cada una con una sola tarea</span></div>
 <div class="c"><b>~1 min</b><span>lo que tarda ./instalar en un proyecto vacío (medido)</span></div>
-<div class="c"><b>2 × 60</b><span>minutos de clase, con un prompt cada una</span></div>
+<div class="c"><b>3 × 60</b><span>minutos de clase: llaves, instalación y ventas</span></div>
 <div class="c"><b>US$30</b><span>para empezar: Claude Pro y saldo de IA</span></div>
 </div>
 
@@ -287,6 +312,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="dos">
 <div class="c">
 <ol class="pend uno" id="pasos"></ol>
+<div class="fotos dos-f">
+<figure><img src="img/github-1-usar-plantilla.jpg" alt="Página de la plantilla en GitHub con el botón Use this template marcado en rojo" loading="lazy"><figcaption>En la plantilla: <b>Use this template</b> → Create a new repository.</figcaption></figure>
+<figure><img src="img/github-2-copia-privada.jpg" alt="Formulario de repositorio nuevo con el nombre mi-crm y la opción Private marcada" loading="lazy"><figcaption>Ponle un nombre (por ejemplo, mi-crm), elige <b>Private</b> y aprieta Create repository.</figcaption></figure>
+</div>
 <p class="demo">¿Quieres verlo antes de instalar? En tu copia, abre <code>pantallas/index.html#demo</code> en el navegador: es el CRM con datos de ejemplo.</p>
 </div>
 <div class="c nota">
@@ -314,22 +343,120 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="c"><b>~US$65 al mes</b><span>con el número real: Claude Pro, Supabase Pro y Vercel Pro, más los mensajes de Meta y la IA según uso</span></div>
 </div>
 <div class="c previa">
-<h3>Tarea antes de la clase 1 (unos 30 minutos)</h3>
+<h3>Tarea antes de la clase 1 (unos 15 minutos)</h3>
 <ol>
-<li>Crear las cuentas de GitHub, Supabase, Vercel, OpenRouter y YCloud.</li>
-<li>Cargar US$10 en OpenRouter.</li>
-<li>Conectar tu número en YCloud con coexistencia. Es lo único que depende de Meta y puede tardar: no lo dejes para la clase.</li>
-<li>Instalar Claude Code (viene con Claude Pro) y tener acceso de administrador a tu tienda de Shopify.</li>
+<li>Elegir <b>un solo correo</b> para todas las cuentas del CRM.</li>
+<li>Crear tu cuenta de GitHub con ese correo y mandárnoslo: con él te invitamos a la plantilla.</li>
+<li>Contratar Claude Pro e instalar la app de Claude en tu computador. Claude Code viene adentro.</li>
+<li>Tener WhatsApp Business en el celular con el número que vas a conectar, y ser dueño o administrador de tu tienda de Shopify.</li>
+<li>Tener a mano una tarjeta: OpenRouter pide US$10 de saldo.</li>
 </ol>
 </div>
 </section>
 
+<section id="llaves">
+<h2>Clase 1 paso a paso: tus llaves</h2>
+<p class="lead">Cada cuenta te da una llave: un código que deja que tu CRM la use. En la clase 1 creas las cuentas y sacas las llaves de a una. Claude te las va pidiendo con el Prompt 1 y las guarda en <code>.env.local</code>, un archivo de tu computador que nunca se sube a GitHub.</p>
+<div class="c regla">
+<div><h3>Dos reglas antes de empezar</h3>
+<p><b>Usa el mismo correo en todas las cuentas.</b> Así encuentras todo en un lugar, recuperas cualquier acceso y los cobros te llegan juntos.</p>
+<p><b>Una llave es como una contraseña.</b> Solo se la pegas a Claude. No la mandes por WhatsApp, no la subas a GitHub y no la muestres en una grabación. Si se te escapa una, bórrala en esa cuenta y crea otra.</p></div>
+</div>
+<div class="llaves">
+
+<article class="c llave">
+<div>
+<header><span class="nn">1</span><h3>Supabase</h3><em>memoria y motor · 8 min</em></header>
+<ol>
+<li>Entra a supabase.com, aprieta <b>Start your project</b> y crea la cuenta con tu correo de siempre.</li>
+<li>Aprieta <b>New project</b>.</li>
+<li>Ponle un nombre, aprieta <b>Generate a password</b> y guarda esa contraseña. Región: <b>Americas</b>. Aprieta Create.</li>
+<li>Espera unos 2 minutos a que se cree. Después: engranaje de <b>Project Settings</b> → General → <b>Project ID</b> → Copy.</li>
+<li>Cuando Claude te pida conectar Supabase, se abre el navegador: aprieta <b>Authorize</b>.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>el Project ID</b> y <b>la contraseña</b> del paso 3.</p>
+<p class="pega">Plan gratis para aprender. Antes de conectar tu número real, pasa a Pro (US$25 al mes).</p>
+</div>
+<div class="fotos">
+<figure><img src="img/supabase-1-proyecto-nuevo.jpg" alt="Lista de proyectos de Supabase con el botón New project marcado" loading="lazy"><figcaption>Paso 2: New project.</figcaption></figure>
+<figure><img src="img/supabase-2-formulario.jpg" alt="Formulario de proyecto nuevo con nombre, contraseña y región marcados" loading="lazy"><figcaption>Paso 3: nombre, contraseña y región.</figcaption></figure>
+<figure><img src="img/supabase-3-codigo-proyecto.jpg" alt="Ajustes del proyecto con el Project ID marcado" loading="lazy"><figcaption>Paso 4: el Project ID.</figcaption></figure>
+</div>
+</article>
+
+<article class="c llave">
+<div>
+<header><span class="nn">2</span><h3>Vercel</h3><em>pantallas · 3 min</em></header>
+<ol>
+<li>Entra a vercel.com y aprieta <b>Sign Up</b>. Elige el plan <b>Hobby</b> y entra con tu correo de siempre.</li>
+<li>Cuando Claude te pida conectar Vercel, se abre el navegador: aprieta <b>Confirm</b>.</li>
+<li>Si prefieres una llave: tu cuenta → <b>Tokens</b> → <b>Create Token</b>.</li>
+<li>No actives add-ons: las pantallas no los necesitan y suben la cuenta.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>nada</b> si conectaste por el navegador, o el token del paso 3.</p>
+</div>
+<div class="fotos">
+<figure><img src="img/vercel-1-token.jpg" alt="Página de tokens de Vercel con el botón Create Token marcado" loading="lazy"><figcaption>Paso 3, solo si prefieres llave: Create Token.</figcaption></figure>
+</div>
+</article>
+
+<article class="c llave sin">
+<div>
+<header><span class="nn">3</span><h3>OpenRouter</h3><em>la IA · 5 min</em></header>
+<ol>
+<li>Entra a openrouter.ai y aprieta <b>Sign up</b> con tu correo de siempre.</li>
+<li>Menú de tu cuenta → <b>Credits</b> → <b>Add credits</b>: carga US$10 y activa la <b>recarga automática</b>. Sin saldo, la IA se calla.</li>
+<li>Menú de tu cuenta → <b>Keys</b> → <b>Create Key</b>. Nombre: CRM. Copia la llave apenas aparece: se muestra una sola vez.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>la llave</b> (empieza con sk-or-).</p>
+</div>
+</article>
+
+<article class="c llave sin">
+<div>
+<header><span class="nn">4</span><h3>YCloud</h3><em>WhatsApp · 12 min</em></header>
+<ol>
+<li>Entra a ycloud.com y aprieta <b>Regístrate gratis</b> con tu correo de siempre.</li>
+<li>Conecta tu número con <b>WhatsApp Business App (coexistencia)</b>: escaneas un código desde WhatsApp Business en el celular y sigues usando la app como siempre.</li>
+<li>Carga saldo para los mensajes de Meta.</li>
+<li><b>Developers</b> → <b>API Keys</b> → copia la llave. Los webhooks no los tocas: el instalador los crea solo.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>la API Key</b> y tu número con <b>+56</b>. Si Meta se demora con el número, sigue con Shopify y vuelve al final.</p>
+</div>
+</article>
+
+<article class="c llave sin">
+<div>
+<header><span class="nn">5</span><h3>Shopify</h3><em>pedidos y carritos · 12 min</em></header>
+<ol>
+<li>Entra a dev.shopify.com con la cuenta dueña de tu tienda → <b>Apps</b> → <b>Create app</b>. Nombre: CRM.</li>
+<li>En la versión de la app, marca 4 permisos: read_products, read_inventory, read_orders y read_customers.</li>
+<li>Pide acceso a <b>datos protegidos del cliente</b> (nombre, correo, teléfono y dirección). Sin eso no llegan los teléfonos.</li>
+<li>Publica la versión e <b>instala la app en tu tienda</b>.</li>
+<li>En la configuración de la app copia el <b>Client ID</b> y el <b>Client secret</b>.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>Client ID</b>, <b>Client secret</b> y tu dominio <b>.myshopify.com</b> (Admin → Configuración → Dominios).</p>
+</div>
+</article>
+
+<article class="c llave sin fin">
+<div>
+<header><span class="nn">✓</span><h3>La revisión</h3><em>2 min</em></header>
+<p>Al final, Claude te muestra la lista: qué llaves están y cuáles faltan, sin mostrar ninguna. Lo que quede pendiente lo terminas antes de la clase 2. Con todas las llaves listas, la clase 2 parte instalando.</p>
+</div>
+</article>
+
+</div>
+<p class="demo">Pantallazos de diciembre de 2026. Las páginas cambian seguido: si un botón no aparece donde dice, pregúntale a Claude.</p>
+</section>
+
 <section id="clases">
-<h2>Dos clases de una hora</h2>
-<p class="lead">La primera deja tu CRM vivo y respondiendo. La segunda lo conecta a tus ventas para que haga la recompra solo.</p>
+<h2>Tres clases de una hora</h2>
+<p class="lead">La primera junta tus llaves. La segunda deja tu CRM vivo y respondiendo. La tercera lo conecta a tus ventas para que haga la recompra solo.</p>
 <div class="clases">
-<div class="c"><h3>Clase 1 · Tu CRM vivo con WhatsApp e IA</h3><p>Terminas con el agente respondiendo en tu celular.</p><div class="tl" id="c1"></div></div>
-<div class="c"><h3>Clase 2 · Que venda solo</h3><p>Terminas con los flujos de recompra probados en modo prueba.</p><div class="tl" id="c2"></div></div>
+<div class="c"><h3>Clase 1 · Tus cuentas y tus llaves</h3><p>Terminas con todas las llaves guardadas en tu copia, listas para instalar.</p><div class="tl" id="c1"></div></div>
+<div class="c"><h3>Clase 2 · Tu CRM vivo con WhatsApp e IA</h3><p>Terminas con el agente respondiendo en tu celular.</p><div class="tl" id="c2"></div></div>
+<div class="c"><h3>Clase 3 · Que venda solo</h3><p>Terminas con los flujos de recompra probados en modo prueba.</p><div class="tl" id="c3"></div></div>
 </div>
 </section>
 
@@ -337,49 +464,59 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h2>Un prompt por clase, y tres para el día a día</h2>
 <p class="lead">Se pegan en Claude Code, abierto dentro de la carpeta de tu copia. Completa las líneas de "Mi negocio" antes de pegar el primero.</p>
 <div class="pr">
-<div class="c"><header><div><h3>Prompt 1 · Clase 1</h3><span>Instala la base, las pantallas, WhatsApp y el agente</span></div><button class="btn" type="button" data-copy="p1">Copiar</button></header>
-<pre id="p1">Hola Claude. Vamos a instalar mi CRM E2E. Esta carpeta es mi copia de la plantilla.
+<div class="c"><header><div><h3>Prompt 1 · Clase 1</h3><span>Baja tu copia y junta tus llaves, cuenta por cuenta</span></div><button class="btn" type="button" data-copy="p1">Copiar</button></header>
+<pre id="p1">Hola Claude. Hoy vamos a juntar las llaves de mi CRM E2E, cuenta por cuenta. Todavía no instales el CRM: eso es en la clase 2.
 
-1. Lee CLAUDE.md, PLANO.md y docs/ESTADO.md antes de hacer nada. Ahí está todo: no improvises la arquitectura.
-2. Revisa que tenga instalado lo necesario (Node, Git, Supabase CLI, Vercel CLI) e instala lo que falte.
-3. Pídeme las llaves de a una. Para cada una dime exactamente dónde sacarla, clic por clic. Nunca las escribas en un archivo que se suba a GitHub.
-4. Corre ./instalar. Si falta una llave, pídemela y vuelve a correrlo: se puede correr las veces que haga falta.
-5. Confirma que YCloud quedó conectado (el instalador crea el webhook solo) y corre ./probar.
-6. Prueba conmigo: le escribo al número desde mi celular y me muestras que llegó a la bandeja y que el agente respondió.
-7. Arma el conocimiento de mi negocio: hazme de a una las preguntas que necesites (qué vendo, envíos, cambios y devoluciones, horario, tono, qué no debe decir nunca) y escribe los documentos. Los precios no: esos salen de Shopify.
-8. Actualiza docs/ESTADO.md y dame un resumen: qué quedó funcionando, los links y qué falta.
+1. Revisa que tenga Git, Node y GitHub CLI, e instala lo que falte.
+2. Conéctate a mi GitHub (avísame cuando se abra el navegador) y baja mi copia privada en esta carpeta: (link de mi copia).
+3. Lee CLAUDE.md y docs/CUENTAS.md. Crea .env.local a partir de .env.ejemplo y revisa que nunca se suba a GitHub.
+4. Guíame en este orden: datos de mi negocio, Supabase, Vercel, OpenRouter, YCloud y Shopify. En cada cuenta dime qué apretar, clic por clic, y espera a que te pegue la llave.
+5. Guarda cada llave en .env.local y confírmame con un ✓, sin volver a escribirla en el chat.
+6. Si una cuenta se demora (por ejemplo, Meta con el número), pasa a la siguiente y volvemos al final.
+7. Al terminar, muéstrame qué llaves están y cuáles faltan, sin mostrar ninguna.
 
 Mi negocio:
 - Nombre:
-- Qué vendo:
+- Correo (el mismo de todas las cuentas):
 - Link de la tienda:
-- Número de WhatsApp conectado en YCloud:</pre></div>
+- Mi celular para pruebas (con +56):</pre></div>
 
-<div class="c"><header><div><h3>Prompt 2 · Clase 2</h3><span>Shopify, flujos, correo, chat web, Mercado Libre y salud</span></div><button class="btn" type="button" data-copy="p2">Copiar</button></header>
-<pre id="p2">Sigamos con mi CRM E2E. Lee CLAUDE.md, PLANO.md y docs/ESTADO.md.
+<div class="c"><header><div><h3>Prompt 2 · Clase 2</h3><span>Instala la base, las pantallas, WhatsApp, el agente y Shopify</span></div><button class="btn" type="button" data-copy="p2">Copiar</button></header>
+<pre id="p2">Sigamos con mi CRM E2E. Las llaves ya están en .env.local.
+
+1. Lee CLAUDE.md, PLANO.md y docs/ESTADO.md antes de hacer nada. Ahí está todo: no improvises la arquitectura.
+2. Revisa que tenga Supabase CLI y Vercel CLI, e instala lo que falte.
+3. Corre ./instalar. Si una llave falta o falla, dime cuál y cómo arreglarla, y vuelve a correrlo: se puede correr las veces que haga falta.
+4. Confirma que YCloud quedó conectado (el instalador crea el webhook solo) y corre ./probar.
+5. Prueba conmigo: le escribo al número desde mi celular y me muestras que llegó a la bandeja y que el agente respondió.
+6. Arma el conocimiento de mi negocio: hazme de a una las preguntas que necesites (qué vendo, envíos, cambios y devoluciones, horario, tono, qué no debe decir nunca) y escribe los documentos. Los precios no: esos salen de Shopify.
+7. Revisa Shopify: que pedidos, clientes y carritos entren solos, y que el agente pueda buscar productos y armar carritos.
+8. Actualiza docs/ESTADO.md y dame un resumen: qué quedó funcionando, los links y qué falta.</pre></div>
+
+<div class="c"><header><div><h3>Prompt 3 · Clase 3</h3><span>Flujos, correo, chat web, Mercado Libre y salud</span></div><button class="btn" type="button" data-copy="p3">Copiar</button></header>
+<pre id="p3">Sigamos con mi CRM E2E. Lee CLAUDE.md, PLANO.md y docs/ESTADO.md.
 
 Activa estas partes en este orden y prueba cada una antes de pasar a la siguiente:
-1. Shopify: que pedidos, clientes y carritos entren solos, y que el agente pueda buscar productos, ver pedidos y armar carritos. Guíame para crear la app en el Dev Dashboard con los permisos justos.
-2. Flujos: bienvenida, carrito abandonado, postventa día 3 y recompra día 24. Escribe las plantillas de WhatsApp de cada uno en mi tono y súbelas a aprobación. Pruébalos en modo prueba con mi número.
-3. Correo: conecta mi Gmail de soporte para que los correos entren a la bandeja y el agente responda en el mismo hilo.
-4. Chat web: instala la burbuja en mi tienda de Shopify.
-5. Mercado Libre: solo si ya tengo una app creada. Si no, sáltalo.
-6. Salud: déjala en verde y explícame qué mirar cada semana.
+1. Flujos: bienvenida, carrito abandonado, postventa día 3 y recompra día 24. Escribe las plantillas de WhatsApp de cada uno en mi tono y súbelas a aprobación. Pruébalos en modo prueba con mi número.
+2. Correo: conecta mi Gmail de soporte para que los correos entren a la bandeja y el agente responda en el mismo hilo. Guíame clic por clic para sacar sus llaves.
+3. Chat web: instala la burbuja en mi tienda de Shopify.
+4. Mercado Libre: solo si ya tengo una app creada. Si no, sáltalo.
+5. Salud: déjala en verde y explícame qué mirar cada semana.
 
 Si un paso no aplica a mi negocio, sáltalo y dímelo. Al final actualiza docs/ESTADO.md.</pre></div>
 
 <div class="pr2">
-<div class="c"><header><div><h3>Tengo un problema</h3></div><button class="btn" type="button" data-copy="p3">Copiar</button></header>
-<pre id="p3">Tengo este problema en mi CRM: (lo que veo, con la hora y el cliente si aplica).
+<div class="c"><header><div><h3>Tengo un problema</h3></div><button class="btn" type="button" data-copy="p4">Copiar</button></header>
+<pre id="p4">Tengo este problema en mi CRM: (lo que veo, con la hora y el cliente si aplica).
 Antes de cambiar nada: lee docs/ESTADO.md, revisa docs/PREGUNTAS_FRECUENTES.md y corre ./salud.
 Explícame la causa en simple y propón el arreglo. No cambies nada sin mi OK.
 Cuando esté resuelto, agrégalo a PREGUNTAS_FRECUENTES.md.</pre></div>
-<div class="c"><header><div><h3>Quiero un cambio</h3></div><button class="btn" type="button" data-copy="p4">Copiar</button></header>
-<pre id="p4">Quiero que mi CRM haga esto: (lo que quiero).
+<div class="c"><header><div><h3>Quiero un cambio</h3></div><button class="btn" type="button" data-copy="p5">Copiar</button></header>
+<pre id="p5">Quiero que mi CRM haga esto: (lo que quiero).
 Revisa PLANO.md. Si el cambio rompe una regla de oro o sube el gasto, dímelo con números antes.
 Hazlo en una rama, pruébalo, súbelo a GitHub con un mensaje claro y actualiza docs/ESTADO.md.</pre></div>
-<div class="c"><header><div><h3>Actualizar</h3></div><button class="btn" type="button" data-copy="p5">Copiar</button></header>
-<pre id="p5">Trae las mejoras nuevas de la plantilla del CRM E2E con ./actualizar.
+<div class="c"><header><div><h3>Actualizar</h3></div><button class="btn" type="button" data-copy="p6">Copiar</button></header>
+<pre id="p6">Trae las mejoras nuevas de la plantilla del CRM E2E con ./actualizar.
 Antes, dime qué cambia. No toques mi conocimiento, mis flujos ni mis llaves.
 Después corre ./probar y ./salud.</pre></div>
 </div>
@@ -452,10 +589,10 @@ const piezas=[
 $('pzs').innerHTML=piezas.map(p=>`<article class="c pz" style="--c:${p[0]}"><header><i></i><div><h3>${esc(p[1])}</h3><div class="svc">${esc(p[2])}</div></div></header><p>${esc(p[3])}</p><dl><div><dt>Costo</dt><dd>${esc(p[4])}</dd></div><div><dt>Ya viene resuelto</dt><dd>${esc(p[5])}</dd></div></dl></article>`).join('');
 
 const copia=[
-['Use this template','En la página de la plantilla: Use this template → Create a new repository. Márcalo como privado.'],
-['Ábrela en Claude Code','Descarga tu copia y abre la carpeta en Claude Code. Claude lee las instrucciones que trae y sabe cómo está hecho todo.'],
-['Pega tus llaves','Claude te las pide de a una y te dice dónde sacar cada una. Van en .env.local, un archivo que nunca se sube a GitHub.'],
-['./instalar y ./probar','El instalador deja todo funcionando en alrededor de un minuto. ./probar simula clientes y te dice si la IA contesta y cuánto costó.']
+['Acepta la invitación','La plantilla es privada. Te llega un correo de GitHub al correo que nos diste: aprieta Accept invitation.'],
+['Use this template','En la página de la plantilla: Use this template → Create a new repository. Márcala como privada (fotos abajo).'],
+['Ábrela con Claude Code','Abre Claude Code en una carpeta vacía y pega el Prompt 1: Claude conecta tu GitHub y baja tu copia.'],
+['Llaves e instalación','En la clase 1 juntas tus llaves, con el paso a paso de más abajo. En la clase 2, ./instalar deja todo funcionando en alrededor de un minuto.']
 ];
 $('pasos').innerHTML=copia.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
 
@@ -472,20 +609,29 @@ $('acc').innerHTML=acc.map(r=>'<tr>'+r.map(v=>`<td>${esc(v)}</td>`).join('')+'</
 
 const tl=(id,rows)=>{$(id).innerHTML=rows.map(r=>`<div class="r"><span class="m">${r[0]}–${r[1]}</span><div><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p></div><u><i style="left:${r[0]/60*100}%;width:${(r[1]-r[0])/60*100}%"></i></u></div>`).join('')};
 tl('c1',[
-[0,8,'Cómo funciona','El organigrama y el recorrido de un mensaje, pieza por pieza.'],
-[8,12,'Tu copia de la plantilla','"Use this template", copia privada, y abrir la carpeta en Claude Code.'],
-[12,30,'Prompt 1','Claude revisa tus herramientas y te pide las llaves de a una. ./instalar tarda alrededor de un minuto: el resto del bloque son las llaves.'],
-[30,40,'El primer mensaje','Le escribes a tu número desde el celular y ves responder a la IA en vivo.'],
-[40,50,'La bandeja','Tomar el control, devolverlo a la IA y mirar la ficha del cliente.'],
-[50,60,'Tu negocio en el agente','Claude te hace preguntas y escribe el conocimiento. Se prueba de nuevo.']
+[0,6,'El mapa','Las seis piezas y la llave que pide cada una. Las llaves son contraseñas: van en .env.local y nunca a GitHub.'],
+[6,12,'Tu copia y el Prompt 1','Aceptas la invitación, haces tu copia privada, abres Claude Code y pegas el Prompt 1.'],
+[12,20,'Supabase','Proyecto nuevo, contraseña de la base de datos y el código del proyecto.'],
+[20,24,'Vercel','Cuenta y conexión desde Claude. Sin add-ons.'],
+[24,30,'OpenRouter','US$10 de saldo con recarga automática y tu llave de IA.'],
+[30,42,'YCloud','Tu número con coexistencia, saldo para Meta y la llave.'],
+[42,54,'Shopify','La app CRM en el Dev Dashboard, sus permisos y sus dos llaves.'],
+[54,60,'La revisión','Claude muestra qué llaves están y cuáles faltan, sin mostrar ninguna.']
 ]);
 tl('c2',[
+[0,5,'Repaso','Claude revisa que estén todas las llaves.'],
+[5,15,'Prompt 2: ./instalar','Tarda alrededor de un minuto. Después ./probar simula clientes y dice cuánto costó.'],
+[15,25,'El primer mensaje','Le escribes a tu número desde el celular y ves responder a la IA en vivo.'],
+[25,35,'La bandeja','Tomar el control, devolverlo a la IA y mirar la ficha del cliente.'],
+[35,50,'Tu negocio en el agente','Claude te hace preguntas y escribe el conocimiento. Se prueba de nuevo.'],
+[50,60,'Shopify conectado','Pedidos y carritos entran solos; el agente busca productos y arma carritos.']
+]);
+tl('c3',[
 [0,5,'Repaso y salud','El semáforo en verde antes de empezar.'],
-[5,20,'Shopify','La app en el Dev Dashboard; pedidos y carritos entran solos; el agente arma carritos.'],
-[20,35,'Flujos','Bienvenida, carrito, postventa día 3 y recompra día 24. Plantillas a aprobación y modo prueba.'],
-[35,43,'Correo','Tu Gmail de soporte en la bandeja, con respuestas en el mismo hilo.'],
-[43,50,'Chat web y Mercado Libre','La burbuja en tu tienda. Mercado Libre solo si ya tienes una app.'],
-[50,60,'Vivir con tu CRM','Salud, costos, pedir cambios, resolver dudas solo y actualizar desde la plantilla.']
+[5,25,'Flujos','Bienvenida, carrito, postventa día 3 y recompra día 24. Plantillas a aprobación y modo prueba.'],
+[25,38,'Correo','Tu Gmail de soporte en la bandeja, con respuestas en el mismo hilo.'],
+[38,46,'Chat web y Mercado Libre','La burbuja en tu tienda. Mercado Libre solo si ya tienes una app.'],
+[46,60,'Vivir con tu CRM','Salud, costos, pedir cambios, resolver dudas solo y actualizar desde la plantilla.']
 ]);
 
 const faq=[
@@ -496,7 +642,8 @@ const faq=[
 ['Los pedidos no entran','Faltan permisos en la app de Shopify. Al cambiarlos hay que volver a autorizarla en la tienda.'],
 ['Gmail se desconecta cada 7 días','La app de Google quedó en modo prueba. Hay que publicarla.'],
 ['No puedo crear la app de Mercado Libre','Desde el 17 de noviembre de 2026 no se crean apps nuevas desde el DevCenter. El módulo es para quien ya tiene una.'],
-['Un cambio rompió algo','"Revierte el último cambio": GitHub guarda cada versión.']
+['Un cambio rompió algo','"Revierte el último cambio": GitHub guarda cada versión.'],
+['Se me escapó una llave','Bórrala en la cuenta donde la creaste, crea otra y pégasela a Claude. La vieja deja de servir al tiro.']
 ];
 $('faq').innerHTML=faq.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
 
@@ -506,6 +653,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',(
   const no=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: copia con el teclado'};
   try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}
 }));
+
+const dz=document.createElement('dialog');dz.className='zoom';dz.innerHTML='<img alt="">';document.body.appendChild(dz);
+dz.addEventListener('click',()=>dz.close());
+document.querySelectorAll('.fotos img').forEach(im=>im.addEventListener('click',()=>{const z=dz.querySelector('img');z.src=im.src;z.alt=im.alt;dz.showModal()}));
 
 const links=[...document.querySelectorAll('.side a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false'))}})},{rootMargin:'-30% 0px -60% 0px'});

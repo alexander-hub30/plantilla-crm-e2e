@@ -3,11 +3,14 @@
 Todo va a `.env.local` (lo crea `./instalar` la primera vez). Ese archivo nunca se sube a GitHub.
 Claude no puede crear cuentas, pagar ni aceptar términos por ti: esos clics son tuyos.
 
+**Usa el mismo correo en todas las cuentas.** Así encuentras todo en un lugar, recuperas cualquier acceso y los cobros te llegan juntos.
+La guía visual (`docs/GUIA_DE_LA_CLASE.html`, sección "Tus llaves") tiene pantallazos de cada paso.
+
 ## Obligatorio
 
 ### 1. Supabase (memoria y motor) · gratis para empezar
 1. Entra a supabase.com y crea una cuenta.
-2. **New project**: ponle nombre, genera una **Database password** y guárdala. Región: la más cercana (São Paulo para Chile).
+2. **New project**: ponle nombre, genera una **Database password** y guárdala. Región: **Americas** (o la más cercana a tu país).
 3. Copia a `.env.local`:
    - `SUPABASE_PROYECTO`: el código que aparece en la dirección del proyecto (`supabase.com/dashboard/project/ESTE_CODIGO`).
    - `SUPABASE_DB_CLAVE`: la Database password del paso 2.
