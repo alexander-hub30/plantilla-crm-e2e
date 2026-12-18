@@ -70,9 +70,9 @@ Al terminar, `./instalar` muestra una línea `<script …>`. Pégala en tu tema:
 
 ### 8. Correo (Gmail)
 1. console.cloud.google.com → proyecto nuevo → **APIs → Gmail API → Habilitar**.
-2. **Pantalla de consentimiento**: si tu correo es de Google Workspace, tipo **Interno**. Si es @gmail.com, tipo Externo y **publícala** (si queda en prueba, el permiso vence cada 7 días).
+2. **Google Auth Platform** (antes "Pantalla de consentimiento"): completa la información de la marca. Si tu correo es de Google Workspace, tipo **Interno**. Si es @gmail.com, tipo Externo y en **Público → Publicar app** (si queda en prueba, el permiso vence cada 7 días).
 3. **Credenciales → ID de cliente OAuth → Aplicación web**. URI de redirección: `https://developers.google.com/oauthplayground`. Copia `GMAIL_CLIENT_ID` y `GMAIL_CLIENT_SECRET`.
-4. developers.google.com/oauthplayground → engranaje → **Use your own OAuth credentials** (pega las dos). Permisos: `https://www.googleapis.com/auth/gmail.readonly` y `https://www.googleapis.com/auth/gmail.send` → Authorize → **Exchange authorization code for tokens**. Copia el refresh token a `GMAIL_REFRESH_TOKEN`.
+4. developers.google.com/oauthplayground → engranaje → **Use your own OAuth credentials** (pega las dos). En **Input your own scopes**: `https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send` → **Authorize APIs** con el Gmail de soporte (si avisa "app no verificada": Configuración avanzada → Ir a CRM) → **Exchange authorization code for tokens**. Copia el refresh token a `GMAIL_REFRESH_TOKEN`.
 
 ### 9. Mercado Libre
 Desde noviembre de 2026 las apps nuevas se piden por formulario. Si ya tienes una app: `MELI_CLIENT_ID`, `MELI_CLIENT_SECRET` y un `MELI_REFRESH_TOKEN` con permiso `offline_access`. Si no, deja este canal apagado.

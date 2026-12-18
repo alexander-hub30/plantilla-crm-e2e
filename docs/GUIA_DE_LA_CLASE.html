@@ -217,6 +217,9 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 .ir a:hover{background:rgba(var(--w),.12)}
 .ir a.pri{background:linear-gradient(135deg,var(--pu2),#7A2BFF);border-color:transparent;color:#fff}
 .previa a{color:var(--ink)}
+.llave.extra{border-style:dashed}
+.llave.extra .nn{background:rgba(var(--w),.14);color:var(--ink)}
+.llave code{word-break:break-all}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -361,7 +364,7 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 
 <section id="llaves">
 <h2>Clase 1 paso a paso: tus llaves</h2>
-<p class="lead">Cada cuenta te da una llave: un código que deja que tu CRM la use. En la clase 1 creas las cuentas y sacas las llaves de a una. Claude te las va pidiendo con el Prompt 1 y las guarda en <code>.env.local</code>, un archivo de tu computador que nunca se sube a GitHub.</p>
+<p class="lead">Cada cuenta te da una llave: un código que deja que tu CRM la use. En la clase 1 creas las cinco cuentas y sacas las llaves de a una. La de Gmail, al final, es opcional y se usa en la clase 3. Claude te las va pidiendo con el Prompt 1 y las guarda en <code>.env.local</code>, un archivo de tu computador que nunca se sube a GitHub.</p>
 <div class="c regla">
 <div><h3>Dos reglas antes de empezar</h3>
 <p><b>Usa el mismo correo en todas las cuentas.</b> Así encuentras todo en un lugar, recuperas cualquier acceso y los cobros te llegan juntos.</p>
@@ -472,6 +475,29 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 </div>
 </article>
 
+
+<article class="c llave extra">
+<div>
+<header><span class="nn">+</span><h3>Gmail</h3><em>opcional · se usa en la clase 3 · 15 min</em></header>
+<p class="ir"><a class="pri" href="https://console.cloud.google.com/" target="_blank" rel="noopener">Abrir Google Cloud ↗</a><a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Gmail API ↗</a><a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Publicar la app ↗</a><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credenciales ↗</a><a href="https://developers.google.com/oauthplayground/" target="_blank" rel="noopener">OAuth Playground ↗</a></p>
+<ol>
+<li>Entra a Google Cloud con el <b>Gmail de soporte</b>, el que atiende a tus clientes. La primera vez eliges <b>País</b> y aceptas las condiciones. No aprietes <b>Comenzar gratis</b>: no hace falta tarjeta.</li>
+<li>Arriba, <b>Selecciona un proyecto</b> → <b>Proyecto nuevo</b>. Nombre: CRM.</li>
+<li>Abre <b>Gmail API</b> y aprieta <b>Habilitar</b>.</li>
+<li>En <b>Google Auth Platform</b> completa la información de la marca (nombre CRM y tu correo). Si tu correo es @gmail.com, en <b>Público</b> aprieta <b>Publicar app</b>: si queda en Prueba, la conexión se corta cada 7 días. Si es de Google Workspace, elige <b>Interno</b>.</li>
+<li><b>Credenciales</b> → <b>Crear credenciales</b> → <b>ID de cliente de OAuth</b> → <b>Aplicación web</b>. En los URI de redireccionamiento pega <code>https://developers.google.com/oauthplayground</code>. Copia el <b>ID de cliente</b> y el <b>Secreto</b>.</li>
+<li>En el <b>OAuth Playground</b>, aprieta el engranaje, marca <b>Use your own OAuth credentials</b> y pega las dos. En <b>Input your own scopes</b> pega:<br><code>https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send</code></li>
+<li><b>Authorize APIs</b> → entra con el Gmail de soporte. Si Google avisa que la app no está verificada: <b>Configuración avanzada</b> → <b>Ir a CRM</b>, porque es tu propia app. Luego <b>Exchange authorization code for tokens</b> y copia el <b>Refresh token</b>.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>ID de cliente</b>, <b>Secreto</b> y <b>Refresh token</b>. Si no la sacas antes, la sacan juntos en la clase 3 con el Prompt 3.</p>
+</div>
+<div class="fotos">
+<figure><img src="img/gmail-1-bienvenida.jpg" alt="Bienvenida de Google Cloud con País y Condiciones del Servicio marcados" loading="lazy"><figcaption>Paso 1: la primera vez, País y condiciones.</figcaption></figure>
+<figure><img src="img/gmail-4-publicar.jpg" alt="Página Público de Google Auth Platform con Publicar app marcado" loading="lazy"><figcaption>Paso 4: Publicar app si tu correo es @gmail.com.</figcaption></figure>
+<figure><img src="img/gmail-2-credenciales.jpg" alt="Menú Crear credenciales con ID de cliente de OAuth marcado" loading="lazy"><figcaption>Paso 5: Crear credenciales → ID de cliente de OAuth.</figcaption></figure>
+<figure><img src="img/gmail-3-playground.jpg" alt="OAuth Playground con Use your own OAuth credentials y el campo de permisos marcados" loading="lazy"><figcaption>Pasos 6 y 7: tus credenciales y los dos permisos.</figcaption></figure>
+</div>
+</article>
 </div>
 <p class="demo">Pantallazos de diciembre de 2026. Las páginas cambian seguido: si un botón no aparece donde dice, pregúntale a Claude.</p>
 </section>
@@ -524,7 +550,7 @@ Mi negocio:
 
 Activa estas partes en este orden y prueba cada una antes de pasar a la siguiente:
 1. Flujos: bienvenida, carrito abandonado, postventa día 3 y recompra día 24. Escribe las plantillas de WhatsApp de cada uno en mi tono y súbelas a aprobación. Pruébalos en modo prueba con mi número.
-2. Correo: conecta mi Gmail de soporte para que los correos entren a la bandeja y el agente responda en el mismo hilo. Guíame clic por clic para sacar sus llaves.
+2. Correo: conecta mi Gmail de soporte para que los correos entren a la bandeja y el agente responda en el mismo hilo. Si ya saqué sus llaves con la guía, te las paso; si no, guíame clic por clic.
 3. Chat web: instala la burbuja en mi tienda de Shopify.
 4. Mercado Libre: solo si ya tengo una app creada. Si no, sáltalo.
 5. Salud: déjala en verde y explícame qué mirar cada semana.
@@ -655,7 +681,7 @@ tl('c2',[
 tl('c3',[
 [0,5,'Repaso y salud','El semáforo en verde antes de empezar.'],
 [5,25,'Flujos','Bienvenida, carrito, postventa día 3 y recompra día 24. Plantillas a aprobación y modo prueba.'],
-[25,38,'Correo','Tu Gmail de soporte en la bandeja, con respuestas en el mismo hilo.'],
+[25,38,'Correo','Tu Gmail de soporte en la bandeja, con respuestas en el mismo hilo. Las llaves: tarjeta Gmail en Tus llaves.'],
 [38,46,'Chat web y Mercado Libre','La burbuja en tu tienda. Mercado Libre solo si ya tienes una app.'],
 [46,60,'Vivir con tu CRM','Salud, costos, pedir cambios, resolver dudas solo y actualizar desde la plantilla.']
 ]);
