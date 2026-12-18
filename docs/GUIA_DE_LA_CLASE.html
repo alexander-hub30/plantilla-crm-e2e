@@ -400,42 +400,58 @@ dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
 </div>
 </article>
 
-<article class="c llave sin">
+<article class="c llave">
 <div>
 <header><span class="nn">3</span><h3>OpenRouter</h3><em>la IA · 5 min</em></header>
 <ol>
 <li>Entra a openrouter.ai y aprieta <b>Sign up</b> con tu correo de siempre.</li>
-<li>Menú de tu cuenta → <b>Credits</b> → <b>Add credits</b>: carga US$10 y activa la <b>recarga automática</b>. Sin saldo, la IA se calla.</li>
-<li>Menú de tu cuenta → <b>Keys</b> → <b>Create Key</b>. Nombre: CRM. Copia la llave apenas aparece: se muestra una sola vez.</li>
+<li>Menú de tu cuenta → <b>Credits</b> → <b>Add credits</b>: carga US$10.</li>
+<li>En <b>Auto Top-Up</b> aprieta <b>Manage</b> y actívalo. Sin saldo, la IA se calla.</li>
+<li>Menú de la izquierda → <b>Keys</b> → <b>New key</b>. Nombre: CRM. Copia la llave apenas aparece: se muestra una sola vez.</li>
 </ol>
 <p class="pega">Le pegas a Claude: <b>la llave</b> (empieza con sk-or-).</p>
 </div>
+<div class="fotos">
+<figure><img src="img/openrouter-1-saldo.jpg" alt="Página Credits de OpenRouter con Add credits y Manage de Auto Top-Up marcados" loading="lazy"><figcaption>Pasos 2 y 3: saldo y recarga automática.</figcaption></figure>
+<figure><img src="img/openrouter-2-llave.jpg" alt="Página Keys de OpenRouter con Keys y New key marcados" loading="lazy"><figcaption>Paso 4: Keys → New key.</figcaption></figure>
+</div>
 </article>
 
-<article class="c llave sin">
+<article class="c llave">
 <div>
 <header><span class="nn">4</span><h3>YCloud</h3><em>WhatsApp · 12 min</em></header>
 <ol>
 <li>Entra a ycloud.com y aprieta <b>Regístrate gratis</b> con tu correo de siempre.</li>
-<li>Conecta tu número con <b>WhatsApp Business App (coexistencia)</b>: escaneas un código desde WhatsApp Business en el celular y sigues usando la app como siempre.</li>
-<li>Carga saldo para los mensajes de Meta.</li>
-<li><b>Developers</b> → <b>API Keys</b> → copia la llave. Los webhooks no los tocas: el instalador los crea solo.</li>
+<li>Conecta tu número: <b>Channels</b> → <b>WhatsApp accounts</b> → <b>Create Channel</b>, y elige conectar tu <b>WhatsApp Business App (coexistencia)</b>. Escaneas un código desde WhatsApp Business en el celular y sigues usando la app como siempre.</li>
+<li>Carga saldo con <b>Top up</b> para los mensajes de Meta.</li>
+<li>En la portada, <b>View and Manage API Key</b> → <b>Manage</b>. Ahí aprietas el ojo y copias la llave.</li>
+<li>La sección <b>Webhooks</b> no la tocas: el instalador la configura solo.</li>
 </ol>
-<p class="pega">Le pegas a Claude: <b>la API Key</b> y tu número con <b>+56</b>. Si Meta se demora con el número, sigue con Shopify y vuelve al final.</p>
+<p class="pega">Le pegas a Claude: <b>la API key</b> y tu número con <b>+56</b>. Si Meta se demora con el número, sigue con Shopify y vuelve al final.</p>
+</div>
+<div class="fotos">
+<figure><img src="img/ycloud-2-conectar-numero.jpg" alt="Página WhatsApp accounts de YCloud con Create Channel marcado" loading="lazy"><figcaption>Paso 2: Create Channel para conectar tu número.</figcaption></figure>
+<figure><img src="img/ycloud-1-inicio.jpg" alt="Portada de YCloud con Top up y Manage de la API Key marcados" loading="lazy"><figcaption>Pasos 3 y 4: Top up y Manage de la API Key.</figcaption></figure>
+<figure><img src="img/ycloud-3-llave.jpg" alt="Página API key de YCloud con la llave marcada" loading="lazy"><figcaption>Paso 4: el ojo muestra la llave para copiarla.</figcaption></figure>
 </div>
 </article>
 
-<article class="c llave sin">
+<article class="c llave">
 <div>
 <header><span class="nn">5</span><h3>Shopify</h3><em>pedidos y carritos · 12 min</em></header>
 <ol>
-<li>Entra a dev.shopify.com con la cuenta dueña de tu tienda → <b>Apps</b> → <b>Create app</b>. Nombre: CRM.</li>
-<li>En la versión de la app, marca 4 permisos: read_products, read_inventory, read_orders y read_customers.</li>
+<li>Entra a dev.shopify.com con la cuenta dueña de tu tienda → <b>Apps</b> → <b>Crear app</b>. Nombre: CRM.</li>
+<li>En la versión de la app, en <b>Alcances</b>, escribe: <code>read_products,read_inventory,read_orders,read_customers</code></li>
 <li>Pide acceso a <b>datos protegidos del cliente</b> (nombre, correo, teléfono y dirección). Sin eso no llegan los teléfonos.</li>
 <li>Publica la versión e <b>instala la app en tu tienda</b>.</li>
-<li>En la configuración de la app copia el <b>Client ID</b> y el <b>Client secret</b>.</li>
+<li>En el <b>Panel general</b> de la app, en <b>Credenciales</b>, copia el <b>ID de cliente</b> y el <b>Secreto del cliente</b>.</li>
 </ol>
-<p class="pega">Le pegas a Claude: <b>Client ID</b>, <b>Client secret</b> y tu dominio <b>.myshopify.com</b> (Admin → Configuración → Dominios).</p>
+<p class="pega">Le pegas a Claude: <b>ID de cliente</b>, <b>Secreto del cliente</b> y tu dominio <b>.myshopify.com</b> (Admin → Configuración → Dominios).</p>
+</div>
+<div class="fotos">
+<figure><img src="img/shopify-1-crear-app.jpg" alt="Dev Dashboard de Shopify con Apps y Crear app marcados" loading="lazy"><figcaption>Paso 1: Apps → Crear app.</figcaption></figure>
+<figure><img src="img/shopify-2-permisos.jpg" alt="Formulario de versión de la app con el campo Alcances marcado" loading="lazy"><figcaption>Paso 2: los 4 permisos van en Alcances.</figcaption></figure>
+<figure><img src="img/shopify-3-credenciales.jpg" alt="Panel general de la app con Credenciales marcado" loading="lazy"><figcaption>Paso 5: ID de cliente y Secreto del cliente.</figcaption></figure>
 </div>
 </article>
 

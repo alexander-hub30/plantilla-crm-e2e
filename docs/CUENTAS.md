@@ -25,7 +25,7 @@ La guía visual (`docs/GUIA_DE_LA_CLASE.html`, sección "Tus llaves") tiene pant
 ### 3. OpenRouter (la IA)
 1. Entra a openrouter.ai y crea una cuenta.
 2. **Credits**: carga US$10 y activa la **recarga automática**. Sin saldo la IA se calla. (Referencia: una respuesta costó US$0,0003, unas 3.000 por dólar.)
-3. **Keys → Create Key**. Si le pones tope a la llave, que no sea muy bajo: cuando se acaba, la IA se calla (Salud te avisa). Copia a `OPENROUTER_API_KEY`.
+3. **Keys → New key**. Si le pones tope a la llave, que no sea muy bajo: cuando se acaba, la IA se calla (Salud te avisa). Copia a `OPENROUTER_API_KEY`.
 
 ### 4. Datos del negocio
 - `NEGOCIO_NOMBRE`, `DUENO_EMAIL` (con este correo entras a las pantallas), `TIENDA_URL` (como la ve el cliente).
@@ -38,7 +38,7 @@ La guía visual (`docs/GUIA_DE_LA_CLASE.html`, sección "Tus llaves") tiene pant
 1. Entra a ycloud.com y crea una cuenta.
 2. Conecta tu número con **WhatsApp Business App (coexistencia)**: escaneas un código desde la app WhatsApp Business del teléfono y sigues usando la app.
 3. Carga saldo para los cobros de Meta por mensaje.
-4. **Developers → API Keys**: copia a `YCLOUD_API_KEY`.
+4. **Developers → API key** (o en la portada: View and Manage API Key → Manage), aprieta el ojo y copia a `YCLOUD_API_KEY`.
 5. El instalador detecta el número y crea el webhook solo. No pegues nada en YCloud.
 6. Crea las plantillas (WhatsApp → Templates). Meta las aprueba en minutos u horas. Nombres que usan los flujos:
 
